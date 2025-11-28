@@ -1,0 +1,172 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>LOL's Blog</title>
+        <!-- Favicon-->
+        <link rel="icon" type="image/x-icon" href="{% static 'assets/favicon.ico' %}" />
+        <!-- Bootstrap icons-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
+            <!---自分が使うリンクにする-->
+        <link href="{% static 'css/custom.css' %}" rel="stylesheet" />
+
+    <style>
+        body {
+            background-image: url("{% static 'assets/lol背景天空.jpg' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+    </style>
+
+    </head>
+    <body>
+
+
+
+
+        <!-- Navigation-->
+                <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container px-lg-5">
+                <a class="navbar-brand" href={% url 'lolapp:contact' %}>League of Legends</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href={% url 'lolapp:index' %}>トップページ</a></li>
+                        <li class="nav-item"><a class="nav-link" href={% url 'lolapp:game' %}>ゲーム性</a></li>
+                        <li class="nav-item"><a class="nav-link" href={% url 'lolapp:Champion' %}>チャンピオン一覧</a></li>
+                        <li class="nav-item"><a class="nav-link" href={% url 'lolapp:tekisei' %}>性格的おすすめのキャラ</a></li>
+                        <li class="nav-item"><a class="nav-link" href={% url 'lolapp:contact' %}>お問い合わせ</a></li>
+                        <li class="nav-item"><a class="nav-link" href={% url 'lolapp:board' %}>一言掲示板</a></li>
+                        {% if user.is_authenticated %}
+                            <li class="nav-item"><a class="nav-link" href={% url 'lolapp:logout' %}>ログアウト</a></li>
+                        {% else %}
+                            <li class="nav-item"><a class="nav-link" href={% url 'lolapp:login' %}>ログイン</a></li>
+                        {% endif %}
+
+                    </ul>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Header-->
+        {% block header %}
+        
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="page-heading">
+                            <h1>Contact Me</h1>
+                            <span class="subheading">LOLについてわからないことがあったらここに書いて送ってください</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        {% endblock %}
+
+        <!-- Main Content-->
+        {% block content %}
+        <main class="mb-4">
+            <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-md-10 col-lg-8 col-xl-7">
+                <!-- 本文を変更 -->
+        <strong style=>
+        サモナーズリフトへようこそ！ ミニオン出撃まで30秒！
+        </strong>
+
+                
+                <!-- フォームの送信が成功したときのメッセージを表示するためのコード -->
+                <!-- requestにmessagesオブジェクトが存在している場合 -->
+                {% if messages %}
+
+                <!-- 箇条書きのスタイルを無効にした<ul>タグでメッセージを出力 -->
+                <ul class="list-unstyled" style="list-style: none;">
+
+                    <!-- forでmessagesを取り出す -->
+                    {% for message in messages %}
+                    <!-- 
+                    if文 message.tagsが存在する場合は
+                    class属性にCSSのクラスを設定
+                    -->
+                    <li {%if message.tags %} class="{{ message.tags }}" {% endif %}>
+                        <!-- messageに格納されているメッセージを出力 -->
+                        {{ message }}
+                    </li>
+                    {% endfor %}
+
+                </ul>
+                {% endif %}
+        
+                <!-- 以下、フォームを表示するためのコード -->
+                <div class="my-5">
+
+                    <!-- method="post"を追加 -->
+                    <form method="post" >
+                    <!-- 
+                        CSRF対策のためのテンプレートタグ
+                        Cross-Site Request Forgery（クロスサイト・リクエスト・フォージェリ）
+                        ざっくり言うと：「ログイン中のユーザーに、意図しない操作をさせる攻撃」
+                    -->
+                    {% csrf_token %}
+                    
+                    <!-- formで定義されているフィールドの値を取り出す -->
+                    <!-- 
+                    FormView の中では：
+                    1. form_class を使ってフォームを作る
+                    2. get_context_data() メソッドでテンプレートに form を渡す
+
+                    def get(self, request, *args, **kwargs):
+                        form = self.get_form()  # ← ここで form_class から form を作る
+                        return self.render_to_response(self.get_context_data(form=form))
+
+                    def get_form(self):
+                        return self.form_class(**self.get_form_kwargs())
+
+                    # 自動的にこういう処理がされてるイメージ
+                    form = ContactForm()
+                    context = {'form': form}
+                    return render(request, 'contact.html', context)
+                    -->
+
+                    {% for field in form %}
+                        <div class="form-floating">
+                        <div class="form-group floating-label-form-group controls">
+                            <!-- 
+                            <label>タグを生成
+                            ContactFormのlabel変数の内容を表示
+                            -->
+                            {{ field.label_tag}}
+                            <!-- フィールドの設定値を<input>タグで出力-->
+                            {{ field }}
+                            <!-- <p>を追加-->
+                            <p class="help-block text-danger"></p>
+                            <!-- <input>タグを削除 -->
+                            <!-- <label>～</label>タグを削除 -->
+                        </div>
+                        </div>
+                    {% endfor %}
+                    <!-- forループここまで -->
+                    
+                    <!-- <div class="control-group">～</div>までの3ブロックを削除 -->
+            
+                    <br>
+                    <!-- 送信用のボタン -->
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="sendMessageButton">Ultを発動！</button>
+                    </form>
+                </div>
+                </div>
+            </div>
+            </div>
+            
+            <hr>
+        </main>
+        {% endblock %}

@@ -1,0 +1,23 @@
+@charset "UTF-8";
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr ;
+    gap: 20px;
+}
+
+.green-box {
+  border: 2px solid green;       /* 緑の枠線 */
+  background-color: #f0fff0;     /* 薄い緑の背景 */
+  padding: 15px;                 /* 内側の余白 */
+  border-radius: 8px;            /* 角を丸く */
+  margin-top: 20px;              /* 上に余白 */
+}
+
+
+
+
+
+
+
+

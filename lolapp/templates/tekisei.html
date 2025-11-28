@@ -1,0 +1,339 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>LOL's Blog</title>
+        <!-- Favicon-->
+        <link rel="icon" type="image/x-icon" href="{% static 'assets/favicon.ico' %}" />
+        <!-- Bootstrap icons-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
+            <!---自分が使うリンクにする-->
+        <link href="{% static 'css/custom.css' %}" rel="stylesheet" />
+            <style>
+
+    </style>
+    </head>
+    <body>
+
+         <!-- Navigation-->
+                <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container px-lg-5">
+                <a class="navbar-brand" href={% url 'lolapp:tekisei' %}>League of Legends</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href={% url 'lolapp:index' %}>トップページ</a></li>
+                        <li class="nav-item"><a class="nav-link" href={% url 'lolapp:game' %}>ゲーム性</a></li>
+                        <li class="nav-item"><a class="nav-link" href={% url 'lolapp:Champion' %}>チャンピオン一覧</a></li>
+                        <li class="nav-item"><a class="nav-link" href={% url 'lolapp:tekisei' %}>性格的おすすめのキャラ</a></li>
+                        <li class="nav-item"><a class="nav-link" href={% url 'lolapp:contact' %}>お問い合わせ</a></li>
+                        <li class="nav-item"><a class="nav-link" href={% url 'lolapp:board' %}>一言掲示板</a></li>
+                        {% if user.is_authenticated %}
+                            <li class="nav-item"><a class="nav-link" href={% url 'lolapp:logout' %}>ログアウト</a></li>
+                        {% else %}
+                            <li class="nav-item"><a class="nav-link" href={% url 'lolapp:login' %}>ログイン</a></li>
+                        {% endif %}
+
+                    </ul>
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+       
+
+<!-- Header-->
+<img src="{% static 'assets/lolおすすめチャンピオン.jpg' %}" 
+     class="img-fluid rounded w-100"
+     style="max-height: 600px; object-fit: cover;">
+
+
+<!--- 
+display: flex; で横並びに
+align-items: center; で縦位置を中央揃え
+gap: 20px; で画像と文字の間に余白
+-->
+
+
+<!-- TOPレーン -->
+<section class="mt-5">
+  <div class="d-flex align-items-center gap-3 mb-4">
+    <img src="{% static 'assets/TOPアイコン白.webp' %}" alt="TOPアイコン" style="height:60px;">
+    <h2 class="mb-0">TOPレーン</h2>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/ガレンTOP.avif' %}" class="card-img-top" alt="ガレン" style="height:300px; object-fit:contain; ">
+        <div class="card-body">
+          <h3 class="card-title">ガレン</h3>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/イラオイTOP.avif' %}" class="card-img-top" alt="イラオイ" style="height:300px; object-fit:contain;">
+        <div class="card-body">
+          <h3 class="card-title">イラオイ</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/ダリアスTOP.avif' %}" class="card-img-top" alt="ダリウス" style="height:300px; object-fit:contain;">
+        <div class="card-body">
+          <h3 class="card-title">ダリウス</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<h2 class="mt-5 mb-2" >
+    ・こんな人におすすめ！
+  </h2>
+  <ul class="fs-4" style="border: 2px solid green; background-color: #f0fff0; padding: 15px; border-radius: 8px;list-style-type: none;">
+    <li>➀率先して前に行ける人</li>
+    <li>➁１vs１のタイマンがしたい人</li>
+    <li>➂集中力がありコツコツゲームしたい人</li>
+  </ul>
+</section>
+ 
+
+
+
+<!-- JGレーン -->
+<section class="mt-5">
+  <div class="d-flex align-items-center gap-3 mb-4">
+    <img src="{% static 'assets/仮lol白JG.jpg' %}" alt="JGアイコン" style="height:60px;">
+    <h2 class="mb-0">JGレーン</h2>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/フィドルスティックスJG.avif' %}" class="card-img-top" alt="フィドルスティックス" style="height:300px; object-fit:contain;">
+        <div class="card-body"><h3 class="card-title">フィドルスティックス</h3></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/アイバーンJG.avif' %}" class="card-img-top" alt="アイバーン" style="height:300px; object-fit:contain;">
+        <div class="card-body"><h3 class="card-title">アイバーン</h3></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/ワーウイックJG.avif' %}" class="card-img-top" alt="ワーウイック" style="height:300px; object-fit:contain;">
+        <div class="card-body"><h3 class="card-title">ワーウイック</h3></div>
+      </div>
+    </div>
+  </div>
+
+<h2 class="mt-5 mb-2" >
+    ・こんな人におすすめ！
+  </h2>
+ <ul class="fs-4" style="border: 2px solid green; background-color: #f0fff0; padding: 15px; border-radius: 8px;list-style-type: none;">
+    <li>➀頭の回転が速い人</li>
+    <li>➁自分で試合を作りたい人</li>
+    <li>➂全体を把握できる指揮能力がある人</li>
+  </ul>
+</section>
+
+<!-- MIDレーン -->
+<section class="mt-5">
+  <div class="d-flex align-items-center gap-3 mb-4">
+    <img src="{% static 'assets/MIDアイコン白.webp' %}" alt="MIDアイコン" style="height:60px;">
+    <h2 class="mb-0">MIDレーン</h2>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/アーリMID.avif' %}" class="card-img-top" alt="アーリ" style="height:300px; object-fit:contain;">
+        <div class="card-body"><h3 class="card-title">アーリ</h3></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/オーロラMID.avif' %}" class="card-img-top" alt="オーロラ" style="height:300px; object-fit:contain;">
+        <div class="card-body"><h3 class="card-title">オーロラ</h3></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/ヴェックスMID.avif' %}" class="card-img-top" alt="ヴェックス" style="height:300px; object-fit:contain;">
+        <div class="card-body"><h3 class="card-title">ヴェックス</h3></div>
+      </div>
+    </div>
+  </div>
+
+<h2 class="mt-5 mb-2" >
+    ・こんな人におすすめ！
+  </h2>
+ <ul class="fs-4" style="border: 2px solid green; background-color: #f0fff0; padding: 15px; border-radius: 8px;list-style-type: none;">
+    <li>➀スポーツではエース的な存在の人</li>
+    <li>➁世界は自分中心で回っていると思う人</li>
+    <li>➂自分がたくさんキルしてキャリーになりたい人</li>
+  </ul>
+</section>
+
+<!-- ADCレーン -->
+<section class="mt-5">
+  <div class="d-flex align-items-center gap-3 mb-4">
+    <img src="{% static 'assets/BOTアイコン白.webp' %}" alt="ADCアイコン" style="height:60px;">
+    <h2 class="mb-0">ADCレーン</h2>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/アッシュADC.avif' %}" class="card-img-top" alt="アッシュ" style="height:300px; object-fit:contain;">
+        <div class="card-body"><h3 class="card-title">アッシュ</h3></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/ジンクスADC.avif' %}" class="card-img-top" alt="ジンクス" style="height:300px; object-fit:contain;">
+        <div class="card-body"><h3 class="card-title">ジンクス</h3></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/ザヤADC.avif' %}" class="card-img-top" alt="ザヤ" style="height:300px; object-fit:contain;">
+        <div class="card-body"><h3 class="card-title">ザヤ</h3></div>
+      </div>
+    </div>
+  </div>
+
+<h2 class="mt-5 mb-2" >
+    ・こんな人におすすめ！
+  </h2>
+
+ <ul class="fs-4" style="border: 2px solid green; background-color: #f0fff0; padding: 15px; border-radius: 8px;list-style-type: none;">
+    <li>➀FPSが得意な人</li>
+    <li>➁他人を思いやれる人</li>
+    <li>➂自分のミスを人のせいにしない人</li>
+  </ul>
+</section>
+
+
+    
+</div> 
+
+<!--SUPレーン-->
+
+
+<!-- SUPレーン -->
+<section class="mt-5">
+  <div class="d-flex align-items-center gap-3 mb-4">
+    <img src="{% static 'assets/SPアイコン白.webp' %}" alt="SUPアイコン" style="height:60px;">
+    <h2 class="mb-0">SUPレーン</h2>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/ユーミSUP.avif' %}" class="card-img-top" alt="ユーミ" style="height:300px; object-fit:contain;">
+        <div class="card-body"><h3 class="card-title">ユーミ</h3></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/ソナSUP.avif' %}"  class="card-img-top" alt="ソナ" style="height:300px; object-fit:contain;">
+        <div class="card-body"><h3 class="card-title">ソナ</h3></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center h-100">
+        <img src="{% static 'assets/ナミSUP.avif' %}"class="card-img-top" alt="ナミ" style="height:300px; object-fit:contain;">
+        <div class="card-body"><h3 class="card-title">ナミ</h3></div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+<h2 class="mt-5 mb-2" >
+    ・こんな人におすすめ！
+    </h2>
+
+ <ul class="fs-4" style="border: 2px solid green; background-color: #f0fff0; padding: 15px; border-radius: 8px;list-style-type: none;">
+
+    <li>➀いやがらせが得意</li>
+    <li>➁1人で戦うのが嫌な人</li>
+    <li>➂自分を犠牲にしても味方を守ってあげたい</li>
+  </ul>
+</section>
+
+
+<!-- Page Content-->
+    
+
+
+                <!-- Page Features-->
+                
+
+
+
+
+
+                        <!---pager-->
+                        {% include "pagination.html" %}
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Footer-->
+        <footer class="py-5 bg-dark">
+                   <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <ul class="list-inline text-center">
+                            <li class="list-inline-item">
+                                <!--twitterアイコンのhtef属性のURLの設定-->
+                                <a href="https://twitter.com/">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-twitter fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <!--facebookアイコンのhtef属性のURLの設定-->
+                                <a href="https://www.facebook.com/">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-facebook-f fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="https://github.co.jp/">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        
+                    </div>
+                    <div class="container"><p class="m-0 text-center text-white">lol's Blog 2025</p></div>
+                </div>
+            </div>
+        </footer>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="{% static 'js/scripts.js' %}"></script>
+    </body>
+</html>
